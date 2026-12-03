@@ -43,9 +43,8 @@ Push to `main` and Render redeploys. Custom domain: **ignitetheholidays.com**.
   the hero line and the JSON-LD `Event` block in `<head>`; keep all three in sync.
 - The `#details` section (venue, speaker info, accessibility).
 - `#speakers` is a "coming soon" placeholder: swap in the lineup on Dec 7.
-- `#attend` has the Eventbrite link, the $10 price, and the refund policy. The
-  price also lives in the JSON-LD `offers` block and the FAQ; keep them in sync.
-  (The page is link-out only: the CSP blocks Eventbrite's embed widget.)
+- `#attend` links to the free Meetup RSVP (https://www.meetup.com/orlandodevs/events/317619981/).
+  "Free" also lives in the JSON-LD `offers` block and the FAQ; keep them in sync.
 - `#sponsors` and the `#faq` answers (cost, end time, etc. as they're decided).
 - `assets/ignite-the-holidays-2026.ics` and the Google Calendar link in `#attend`:
   both end at 9pm ET (`DTEND`).

@@ -43,6 +43,7 @@ describe("page structure", () => {
       "www.google.com", // Google Maps link to the venue
       "www.linkedin.com", // organizer profile
       "calendar.google.com", // "Add to Google Calendar" link
+      "www.meetup.com", // free RSVP for attendees
       "ignitetheholidays.com", // canonical / og:url
       "schema.org", // JSON-LD vocabulary, not a fetched resource
     ];
@@ -168,10 +169,11 @@ describe("event details and privacy", () => {
     expect(document.querySelectorAll("#faq details > summary").length).toBeGreaterThanOrEqual(8);
   });
 
-  it("links to Eventbrite tickets and states the price", () => {
-    const link = document.querySelector('#attend a[href^="https://www.eventbrite.com/e/ignite-the-holidays-2026"]');
+  it("links to the free Meetup RSVP", () => {
+    const link = document.querySelector('#attend a[href="https://www.meetup.com/orlandodevs/events/317619981/"]');
     expect(link).toBeTruthy();
-    expect(document.getElementById("attend").textContent).toContain("$10");
+    expect(document.getElementById("attend").textContent).toMatch(/free/i);
+    expect(html).not.toMatch(/eventbrite/i);
   });
 
   it("offers a valid calendar invite for the event", () => {
@@ -180,8 +182,8 @@ describe("event details and privacy", () => {
     const ics = readFileSync(resolve(root, link.getAttribute("href")), "utf8");
     expect(ics).toMatch(/^BEGIN:VCALENDAR\r\n/);
     expect(ics).toMatch(/\r\nEND:VCALENDAR\r\n$/);
-    // 6pm Eastern (EST, UTC-5) on Dec 10 is 23:00 UTC
-    expect(ics).toContain("DTSTART:20261210T230000Z");
+    // 7pm Eastern (EST, UTC-5) on Dec 10 is 00:00 UTC on Dec 11
+    expect(ics).toContain("DTSTART:20261211T000000Z");
     expect(ics).toContain("DTEND:20261211T020000Z");
     expect(ics).toContain("Zymarium Meadery");
     expect(ics.split("\r\n").every((l) => l.length <= 75)).toBe(true);
