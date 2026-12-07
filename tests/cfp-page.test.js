@@ -44,6 +44,10 @@ describe("page structure", () => {
       "www.linkedin.com", // organizer profile
       "calendar.google.com", // "Add to Google Calendar" link
       "www.meetup.com", // free RSVP for attendees
+      "emdesigns.ai", // speaker links from their submissions
+      "www.youtube.com",
+      "qr-layers.vercel.app",
+      "sessionize.com",
       "ignitetheholidays.com", // canonical / og:url
       "schema.org", // JSON-LD vocabulary, not a fetched resource
     ];
@@ -216,7 +220,7 @@ describe("Speakers — lineup", () => {
       expect(talk.querySelector(".talk-title").textContent.trim()).not.toBe("");
       expect(talk.querySelector(".talk-speaker").textContent.trim()).not.toBe("");
     }
-    expect(talks[0].querySelector(".talk-speaker").textContent).toBe("Will Gorman");
+    expect(talks[0].querySelector(".talk-speaker").textContent).toMatch(/^Will Gorman/);
   });
 
   it("numbers the talks 01 to 10 across both parts", () => {
@@ -227,8 +231,23 @@ describe("Speakers — lineup", () => {
     expect(second.getAttribute("start")).toBe("7");
   });
 
+  it("describes every talk", () => {
+    for (const talk of talks) {
+      expect(talk.querySelector(".talk-desc").textContent.trim().length).toBeGreaterThan(30);
+    }
+  });
+
+  it("opens speaker links in a new tab safely", () => {
+    const links = document.querySelectorAll("#speakers .talk-speaker a");
+    expect(links.length).toBeGreaterThan(0);
+    for (const a of links) {
+      expect(a.getAttribute("target")).toBe("_blank");
+      expect(a.getAttribute("rel")).toMatch(/noopener/);
+    }
+  });
+
   it("lists each speaker once", () => {
-    const names = talks.map((t) => t.querySelector(".talk-speaker").textContent);
+    const names = talks.map((t) => t.querySelector(".talk-speaker").firstChild.textContent.trim());
     expect(new Set(names).size).toBe(names.length);
   });
 
