@@ -317,6 +317,29 @@
   .soon-card .cta-row { justify-content: flex-start; }
   .btn-sm { padding: 10px 20px; font-size: .95rem; }
 
+  /* lineup / run order */
+  .schedule { max-width: 760px; }
+  .schedule .block {
+    display: flex; gap: 14px; align-items: baseline; margin: 22px 0 10px;
+    font-weight: 700; color: var(--ink);
+  }
+  .schedule .block:first-child { margin-top: 0; }
+  .schedule time {
+    flex: 0 0 4.6em; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--brand-pale); font-variant-numeric: tabular-nums;
+  }
+  .lineup { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .lineup .talk {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px;
+  }
+  .lineup .slot {
+    flex: 0 0 auto; font-weight: 800; font-size: 1.1rem; line-height: 1.4;
+    font-variant-numeric: tabular-nums; color: var(--ember);
+  }
+  .lineup .talk-title { font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .lineup .talk-speaker { color: var(--ink-soft); font-size: .93rem; margin-top: 2px; }
+
   /* FAQ: native <details> so it works without JavaScript */
   .faq { max-width: 760px; border-top: 1px solid var(--line); }
   .faq details { border-bottom: 1px solid var(--line); }
@@ -487,7 +510,7 @@
         <li class="tl-item">
           <time class="when" datetime="2026-12-07">Monday, December 7</time>
           <div class="what">Speakers announced</div>
-          <div class="why">Everyone who submits hears back, accepted or not.</div>
+          <div class="why">Ten talks are in. <a href="#speakers">See the lineup</a>.</div>
         </li>
         <li class="tl-item">
           <time class="when" datetime="2026-12-10T19:00-05:00">Thursday, December 10</time>
@@ -575,13 +598,61 @@
     <div class="wrap">
       <p class="sec-kicker">Speakers</p>
       <h2>The lineup</h2>
-      <div class="soon-card">
-        <span class="soon">Announced December 7</span>
-        <p class="sec-lede">
-          We're still reading pitches. The full lineup of speakers and talk titles
-          lands here on Monday, December 7. Want your name on this list?
-          <a href="https://forms.gle/wcGC6ooTzoR2qAAP6" target="_blank" rel="noopener" aria-label="Submit a talk (opens in new tab)">Submit a talk</a>.
-        </p>
+      <p class="sec-lede">
+        Ten speakers, five minutes each, in this order. Times are approximate, so
+        come early and stay for the whole show.
+      </p>
+      <div class="schedule">
+        <p class="block"><time datetime="2026-12-10T19:00-05:00">7:00pm</time> Doors open</p>
+        <p class="block"><time datetime="2026-12-10T19:15-05:00">7:15pm</time> Welcome, then part one</p>
+        <ol class="lineup">
+          <li class="talk">
+            <span class="slot" aria-hidden="true">01</span>
+            <div><p class="talk-title">RSI: Recursive Self Improvement</p><p class="talk-speaker">Will Gorman</p></div>
+          </li>
+          <li class="talk">
+            <span class="slot" aria-hidden="true">02</span>
+            <div><p class="talk-title">An Instructional Designer, an AI Coding Agent and More Than 64,000 Games</p><p class="talk-speaker">Rachel Weiss</p></div>
+          </li>
+          <li class="talk">
+            <span class="slot" aria-hidden="true">03</span>
+            <div><p class="talk-title">What Still Needs a Human: Running My Business with AI Agents</p><p class="talk-speaker">Brian Pompey</p></div>
+          </li>
+          <li class="talk">
+            <span class="slot" aria-hidden="true">04</span>
+            <div><p class="talk-title">One Researcher. 48 Hours. Six-Figure AI Bill.</p><p class="talk-speaker">Paul Robbins</p></div>
+          </li>
+          <li class="talk">
+            <span class="slot" aria-hidden="true">05</span>
+            <div><p class="talk-title">AI Governance Explained with Easy Acronyms</p><p class="talk-speaker">Christopher Pecoraro</p></div>
+          </li>
+          <li class="talk">
+            <span class="slot" aria-hidden="true">06</span>
+            <div><p class="talk-title">SaaS Websites Are Now the Blueprint for Competitors With AI</p><p class="talk-speaker">Angel Gerdzhikov</p></div>
+          </li>
+        </ol>
+        <p class="block"><time datetime="2026-12-10T19:55-05:00">7:55pm</time> Intermission: refill your mead</p>
+        <p class="block"><time datetime="2026-12-10T20:10-05:00">8:10pm</time> Part two</p>
+        <ol class="lineup" start="7">
+          <li class="talk">
+            <span class="slot" aria-hidden="true">07</span>
+            <div><p class="talk-title">The QR Code Is Hiding Something</p><p class="talk-speaker">Muntaser Syed</p></div>
+          </li>
+          <li class="talk">
+            <span class="slot" aria-hidden="true">08</span>
+            <div><p class="talk-title">What My Grandma Taught Me About Load Testing</p><p class="talk-speaker">Delvis Echeverria</p></div>
+          </li>
+          <li class="talk">
+            <span class="slot" aria-hidden="true">09</span>
+            <div><p class="talk-title">Pruning the Darkest Timeline of Hiring</p><p class="talk-speaker">Andy Lech</p></div>
+          </li>
+          <li class="talk">
+            <span class="slot" aria-hidden="true">10</span>
+            <div><p class="talk-title">Free Associating with AI</p><p class="talk-speaker">Jerry Reed</p></div>
+          </li>
+        </ol>
+        <p class="block"><time datetime="2026-12-10T20:35-05:00">8:35pm</time> <span aria-hidden="true">🎤</span> Ignite Karaoke: volunteers narrate slides they've never seen</p>
+        <p class="block"><time datetime="2026-12-10T21:00-05:00">9:00pm</time> Wrap up and hang out</p>
       </div>
     </div>
   </section>

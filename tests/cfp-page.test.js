@@ -205,3 +205,34 @@ describe("branding", () => {
     expect(document.title).toMatch(/Ignite the Holidays/i);
   });
 });
+
+describe("Speakers — lineup", () => {
+  const { document } = loadPage();
+  const talks = [...document.querySelectorAll("#speakers .lineup .talk")];
+
+  it("lists all ten talks with a title and speaker, Will Gorman first", () => {
+    expect(talks).toHaveLength(10);
+    for (const talk of talks) {
+      expect(talk.querySelector(".talk-title").textContent.trim()).not.toBe("");
+      expect(talk.querySelector(".talk-speaker").textContent.trim()).not.toBe("");
+    }
+    expect(talks[0].querySelector(".talk-speaker").textContent).toBe("Will Gorman");
+  });
+
+  it("numbers the talks 01 to 10 across both parts", () => {
+    expect(talks.map((t) => t.querySelector(".slot").textContent)).toEqual(
+      Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, "0"))
+    );
+    const second = document.querySelectorAll("#speakers .lineup")[1];
+    expect(second.getAttribute("start")).toBe("7");
+  });
+
+  it("lists each speaker once", () => {
+    const names = talks.map((t) => t.querySelector(".talk-speaker").textContent);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it("no longer says the lineup is coming soon", () => {
+    expect(document.getElementById("speakers").textContent).not.toMatch(/still reading pitches/i);
+  });
+});
