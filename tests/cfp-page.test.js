@@ -27,7 +27,7 @@ describe("page structure", () => {
       a.getAttribute("href")
     );
     for (const section of document.querySelectorAll("main section[id]")) {
-      if (section.id === "cfp") continue; // reached via the Submit button instead
+      if (section.id === "cfp") continue; // the closed CFP is intentionally left out of the nav
       expect(navTargets, `nav is missing #${section.id}`).toContain(`#${section.id}`);
     }
   });
@@ -38,7 +38,6 @@ describe("page structure", () => {
       "fonts.gstatic.com",
       "orlandodevs.com",
       "www.orlandodevs.com",
-      "forms.gle",
       "discord.gg",
       "www.google.com", // Google Maps link to the venue
       "www.linkedin.com", // organizer profile
@@ -57,35 +56,18 @@ describe("page structure", () => {
   });
 });
 
-describe("Call for Proposals — Google Form", () => {
+describe("Call for Proposals (closed)", () => {
   const { document } = loadPage();
-  const FORM_URL = "https://forms.gle/wcGC6ooTzoR2qAAP6";
 
-  it("links out to the Google Form rather than embedding a form", () => {
+  it("says submissions are closed and no longer links to the form", () => {
     expect(document.getElementById("cfpForm")).toBeNull();
-    expect(document.querySelector('button[type="submit"]')).toBeNull();
-    const cta = document.getElementById("cfpCta");
-    expect(cta).toBeTruthy();
-    const submit = [...cta.querySelectorAll("a")].find(
-      (a) => a.getAttribute("href") === FORM_URL
-    );
-    expect(submit, "CFP section should link to the Google Form").toBeTruthy();
+    expect(document.getElementById("cfpCta").textContent).toMatch(/submissions are closed/i);
+    expect(html).not.toContain("forms.gle");
   });
 
-  it("opens every form link in a new tab safely", () => {
-    const formLinks = [...document.querySelectorAll(`a[href="${FORM_URL}"]`)];
-    expect(formLinks.length).toBeGreaterThanOrEqual(1);
-    for (const a of formLinks) {
-      expect(a.getAttribute("target")).toBe("_blank");
-      expect(a.getAttribute("rel")).toMatch(/noopener/);
-    }
-  });
-
-  it("the hero and nav Submit buttons point at the form", () => {
-    const labels = [...document.querySelectorAll(`a[href="${FORM_URL}"]`)].map((a) =>
-      a.textContent.toLowerCase()
-    );
-    expect(labels.some((l) => l.includes("submit"))).toBe(true);
+  it("points the hero and nav calls to action at the lineup", () => {
+    expect(document.querySelector(".nav-cta").getAttribute("href")).toBe("#speakers");
+    expect(document.querySelector(".hero .btn-fire").getAttribute("href")).toBe("#speakers");
   });
 });
 
@@ -214,18 +196,20 @@ describe("Speakers — lineup", () => {
   const { document } = loadPage();
   const talks = [...document.querySelectorAll("#speakers .lineup .talk")];
 
-  it("lists all nine talks with a title and speaker, Will Gorman first", () => {
-    expect(talks).toHaveLength(9);
+  it("lists all ten talks with a title and speaker, Will Gorman first", () => {
+    expect(talks).toHaveLength(10);
     for (const talk of talks) {
       expect(talk.querySelector(".talk-title").textContent.trim()).not.toBe("");
       expect(talk.querySelector(".talk-speaker").textContent.trim()).not.toBe("");
     }
     expect(talks[0].querySelector(".talk-speaker").textContent).toMatch(/^Will Gorman/);
+    expect(talks[7].querySelector(".talk-speaker").textContent).toMatch(/^Peter Dorsaneo/);
+    expect(document.getElementById("speakers").textContent).not.toMatch(/Robbins/);
   });
 
-  it("numbers the talks 01 to 09 across both parts", () => {
+  it("numbers the talks 01 to 10 across both parts", () => {
     expect(talks.map((t) => t.querySelector(".slot").textContent)).toEqual(
-      Array.from({ length: 9 }, (_, i) => String(i + 1).padStart(2, "0"))
+      Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, "0"))
     );
     const second = document.querySelectorAll("#speakers .lineup")[1];
     expect(second.getAttribute("start")).toBe("6");
