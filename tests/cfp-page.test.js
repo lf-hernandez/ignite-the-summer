@@ -196,23 +196,23 @@ describe("Speakers — lineup", () => {
   const { document } = loadPage();
   const talks = [...document.querySelectorAll("#speakers .lineup .talk")];
 
-  it("lists all ten talks with a title and speaker, Will Gorman first", () => {
-    expect(talks).toHaveLength(10);
+  it("lists all nine talks with a title and speaker, Will Gorman first", () => {
+    expect(talks).toHaveLength(9);
     for (const talk of talks) {
       expect(talk.querySelector(".talk-title").textContent.trim()).not.toBe("");
       expect(talk.querySelector(".talk-speaker").textContent.trim()).not.toBe("");
     }
     expect(talks[0].querySelector(".talk-speaker").textContent).toMatch(/^Will Gorman/);
-    expect(talks[7].querySelector(".talk-speaker").textContent).toMatch(/^Peter Dorsaneo/);
-    expect(document.getElementById("speakers").textContent).not.toMatch(/Robbins/);
+    expect(talks[6].querySelector(".talk-speaker").textContent).toMatch(/^Peter Dorsaneo/);
+    expect(document.getElementById("speakers").textContent).not.toMatch(/Robbins|Pompey/);
   });
 
-  it("numbers the talks 01 to 10 across both parts", () => {
+  it("numbers the talks 01 to 09 across both parts", () => {
     expect(talks.map((t) => t.querySelector(".slot").textContent)).toEqual(
-      Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, "0"))
+      Array.from({ length: 9 }, (_, i) => String(i + 1).padStart(2, "0"))
     );
     const second = document.querySelectorAll("#speakers .lineup")[1];
-    expect(second.getAttribute("start")).toBe("6");
+    expect(second.getAttribute("start")).toBe("5");
   });
 
   it("describes every talk", () => {
